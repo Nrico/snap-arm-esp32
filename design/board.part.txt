@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "ESP32-C3 0.42 OLED board" {
   // Origin at the middle of the underside. The USB-C socket is at -X.
   // rough: clones run from 23.5 x 18 to 25 x 20.5, and small parts are left out.
@@ -8,23 +8,23 @@ part "ESP32-C3 0.42 OLED board" {
   bought
   designation "ESP32-C3 board with 0.42 inch OLED (01Space or clone)"
 
-  param length: length = 24.8 in 22..27 "Board length"
-  param width: length = 20.5 in 17..22 "Board width"
+  param length: length = 24.8 mm in 22..27 mm "Board length"
+  param width: length = 20.5 mm in 17..22 mm "Board width"
 
-  sketch plan on xy { outline = rect(length, width, corner: 1) }
-  pcb = extrude(plan, 1.6)
+  sketch plan on xy { outline = rect(length, width, corner: 1 mm) }
+  pcb = extrude(plan, 1.6 mm)
   // The two rows of pads for wires or header pins.
-  pads = hole(pcb.top, at: grid(center: [0.5, 0], count: [8, 2], step: [2.54, width - 2.6]), d: 1)
+  pads = hole(pcb.top, at: grid(center: [0.5 mm, 0], count: [8, 2], step: [2.54 mm, width - 2.6 mm]), d: 1 mm)
   // The USB-C socket, 0.8 proud of the edge.
-  sketch usb_plan on yz(-length / 2 - 0.8) { shell = rect(8.9, 3.2, center: [0, 3.2], corner: 1.5) }
-  usb = extrude(usb_plan, 7.3)
-  sketch mouth_plan on usb.left { mouth = rect(8.1, 2.4, center: [0, 3.2], corner: 1.15) }
-  mouth = cut(mouth_plan, depth: 5)
+  sketch usb_plan on yz(-length / 2 - 0.8 mm) { shell = rect(8.9 mm, 3.2 mm, center: [0, 3.2 mm], corner: 1.5 mm) }
+  usb = extrude(usb_plan, 7.3 mm)
+  sketch mouth_plan on usb.left { mouth = rect(8.1 mm, 2.4 mm, center: [0, 3.2 mm], corner: 1.15 mm) }
+  mouth = cut(mouth_plan, depth: 5 mm)
   // The screen.
-  sketch glass_plan on pcb.top { glass = rect(12, 11, center: [2.5, 0], corner: 0.4) }
-  glass = extrude(glass_plan, 1.4)
-  sketch buttons_plan on pcb.top { keys = rect(2.6, 3.4, center: [10.4, 4.5], corner: 0.4) + rect(2.6, 3.4, center: [10.4, -4.5], corner: 0.4) }
-  buttons = extrude(buttons_plan, 1.6)
+  sketch glass_plan on pcb.top { glass = rect(12 mm, 11 mm, center: [2.5 mm, 0], corner: 0.4 mm) }
+  glass = extrude(glass_plan, 1.4 mm)
+  sketch buttons_plan on pcb.top { keys = rect(2.6 mm, 3.4 mm, center: [10.4 mm, 4.5 mm], corner: 0.4 mm) + rect(2.6 mm, 3.4 mm, center: [10.4 mm, -4.5 mm], corner: 0.4 mm) }
+  buttons = extrude(buttons_plan, 1.6 mm)
   color usb "#c9ccd1"
   color glass "#8fd8ff"
   color buttons "#e8e6df"

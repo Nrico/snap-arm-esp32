@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Deck" {
   use base = part("base.part")
   material "PLA"
@@ -7,32 +7,39 @@ part "Deck" {
   or made by print(walls: 3, infill: 25), material "PETG"
 
   // Drawn where it sits on the base.
-  param thick: length = 2.5 in 2..4 "Deck thickness"
-  param opening: length = 46 in 40..48 "Opening for the turret"
+  param thick: length = 2.5 mm in 2..4 mm "Deck thickness"
+  param opening: length = 46 mm in 40..48 mm "Opening for the turret"
+  param half: count = 0 in 0..1 "Which half: 0 left, 1 right"
+  param gap = 0.3 mm in 0.1..0.6 mm "Gap between the halves"
   let z0 = base.top_z
   let inner = base.size / 2 - base.wall
 
   sketch plan on xy(z0) {
     // The turret's neck turns in the round opening, which also traps its flange.
     // The rear slot lets the two upper servo cables through, plugs and all.
-    outline = rect(base.size, base.size, corner: 17) - circle(d: opening) - slot(from: [-6, 36], to: [6, 36], width: 7)
+    outline = rect(base.size, base.size, corner: 17 mm) - circle(d: opening) - slot(from: [-6 mm, 36 mm], to: [6 mm, 36 mm], width: 7 mm)
   }
   deck = extrude(plan, thick)
-  edge = chamfer(edges(deck.top, deck.side(outline)), 1)
+  edge = chamfer(edges(deck.top, deck.side(outline)), 1 mm)
   // A window over the board, for the screen and its two buttons.
-  sketch window_plan on deck.top { window = rect(21.5, 17.5, center: [base.board_x, base.board_y], corner: 3) }
+  sketch window_plan on deck.top { window = rect(21.5 mm, 17.5 mm, center: [base.board_x, base.board_y], corner: 3 mm) }
   window = cut(window_plan)
-  window_edge = chamfer(edges(window, deck.top), 1.2)
-  // Four springy tongues click into the windows in the base's wall.
-  let face = inner - 0.15
+  window_edge = chamfer(edges(window, deck.top), 1.2 mm)
+  // Springy tongues, one on each side and a pair at the front and back, click into the windows in the base's wall.
+  let face = inner - 0.15 mm
   let c = base.clip_z
-  let tongue = formula(s, is: polygon([[s * face, z0 + 0.5], [s * (face - 1.6), z0 + 0.5], [s * (face - 1.6), c + 0.4], [s * (face - 0.6), c + 0.4], [s * (face + 0.9), c + 2.9], [s * (face + 0.9), c + 3.3], [s * face, c + 3.9]]))
-  sketch left_side on xz(-21) { left = tongue(-1) }
-  left_tongue = extrude(left_side, 12)
-  sketch right_side on xz(-6) { right = tongue(1) }
-  right_tongue = extrude(right_side, 12)
-  sketch end_sides on yz(-6) { ends = tongue(-1) + tongue(1) }
-  end_tongues = extrude(end_sides, 12)
+  let tongue = formula(s, is: polygon([[s * face, z0 + 0.5 mm], [s * (face - 1.6 mm), z0 + 0.5 mm], [s * (face - 1.6 mm), c + 0.4 mm], [s * (face - 0.6 mm), c + 0.4 mm], [s * (face + 0.9 mm), c + 2.9 mm], [s * (face + 0.9 mm), c + 3.3 mm], [s * face, c + 3.9 mm]]))
+  sketch left_side on xz(-21 mm) { left = tongue(-1) }
+  left_tongue = extrude(left_side, 12 mm)
+  sketch right_side on xz(-6 mm) { right = tongue(1) }
+  right_tongue = extrude(right_side, 12 mm)
+  sketch end_sides on yz(-6.5 mm) { ends = tongue(-1) + tongue(1) }
+  end_tongues = extrude(end_sides, 13 mm)
+
+  // why: the user asked for this. The lid is two halves, split front to back through the cable slot,
+  // so each half drops in around the cables and the turret, and comes off again without unplugging them.
+  seam = split(by: yz, half: half)
+  seam_gap = offset(seam.floor, by: -(gap / 2))
 
   frame origin_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(deck.top, at: [0, 0])

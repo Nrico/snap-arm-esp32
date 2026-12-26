@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Upper arm" {
   use servo = part("servo.part")
   use horn = part("horn.part")
@@ -10,19 +10,19 @@ part "Upper arm" {
 
   // Origin on the shoulder axis. It reaches toward -Y, and carries the elbow servo.
   // why: as short as it can be while the claw still clears the corners of the base.
-  param reach: length = 48 in 36..60 "Shoulder to elbow"
-  param thick: length = 6 in 5..7 "Plate thickness"
-  param ear_floor: length = 3 in 2..4 "Plate under the servo's ears"
-  param fit: length = 0.2 in 0..0.5 "Gap around the servo, each side"
-  param clip_t: length = 1.4 in 1..2 "Thickness of the springy clips"
-  param clip_over: length = 0.8 in 0.5..1.2 "How far the clips reach over the ears"
-  param clip_room: length = 1.8 in 1.3..2.2 "Room behind a clip to bend into"
-  param squeeze: length = 0 in 0..0.2 "How much the clips press the ears down"
-  param cable_w: length = 7.2 in 5..8 "Width of the cable openings"
-  param end_room: length = 0.2 in 0..0.6 "Extra gap at the cable end, for tilting"
-  param flare: length = 0.6 in 0.2..1 "How much wider the hole is on its far side"
-  param flare_h: length = 2 in 0.5..2.2 "Depth of that flare"
-  param horn_fit: length = 0.15 in 0..0.4 "Gap around the horn, each side"
+  param reach: length = 48 mm in 36..60 mm "Shoulder to elbow"
+  param thick: length = 6 mm in 5..7 mm "Plate thickness"
+  param ear_floor: length = 3 mm in 2..4 mm "Plate under the servo's ears"
+  param fit: length = 0.2 mm in 0..0.5 mm "Gap around the servo, each side"
+  param clip_t: length = 1.4 mm in 1..2 mm "Thickness of the springy clips"
+  param clip_over: length = 0.8 mm in 0.5..1.2 mm "How far the clips reach over the ears"
+  param clip_room: length = 1.8 mm in 1.3..2.2 mm "Room behind a clip to bend into"
+  param squeeze: length = 0 in 0..0.2 mm "How much the clips press the ears down"
+  param cable_w: length = 7.2 mm in 5..8 mm "Width of the cable openings"
+  param end_room: length = 0.2 mm in 0..0.6 mm "Extra gap at the cable end, for tilting"
+  param flare: length = 0.6 mm in 0.2..1 mm "How much wider the hole is on its far side"
+  param flare_h: length = 2 mm in 0.5..2.2 mm "Depth of that flare"
+  param horn_fit: length = 0.15 mm in 0..0.4 mm "Gap around the horn, each side"
   let x0 = turret.servo_x + servo.horn_z
   let x1 = x0 + thick
   let blade_x = x0 + horn.tall - horn.thick
@@ -35,13 +35,13 @@ part "Upper arm" {
 
   // The whole side view: a hammer head for the shoulder horn, and a frame for the elbow servo.
   sketch plate_plan on yz(x0) {
-    shoulder = slot(from: [0, -13], to: [0, 13], width: 14)
-    head = move(rect(ear_b - ear_a + 8.5, 24, center: [mid - 0.75, 0], corner: 6), by: [-reach, 0])
-    neck = rect(reach - 16, 22, center: [(16 - reach) / 2, 0])
-    outline = round(shoulder + head + neck, 3)
+    shoulder = slot(from: [0, -13 mm], to: [0, 13 mm], width: 14 mm)
+    head = move(rect(ear_b - ear_a + 8.5 mm, 24 mm, center: [mid - 0.75 mm, 0], corner: 6 mm), by: [-reach, 0])
+    neck = rect(reach - 16 mm, 22 mm, center: [(16 mm - reach) / 2, 0])
+    outline = round(shoulder + head + neck, 3 mm)
   }
   plate = extrude(plate_plan, thick)
-  plate_edge = chamfer(edges(plate.right, plate.sides), 0.6)
+  plate_edge = chamfer(edges(plate.right, plate.sides), 0.6 mm)
 
   // The elbow servo goes in from the inner side, so the forearm runs close to the middle.
   sketch case_plan on yz(x0) { outline = move(rect(servo.case_l + 2 * fit + end_room, 2 * hw, center: [mid - end_room / 2, 0]), by: [-reach, 0]) }
@@ -52,9 +52,9 @@ part "Upper arm" {
   // why: the ear shelf stops 1 mm short of the finger. Joined to the shelf, a clip can't bend.
   let slot_x = ear_a - clip_t - clip_room / 2
   sketch clip_plan on yz(x1) {
-    behind = slot(from: [slot_x, -7.25], to: [slot_x, 7.4], width: clip_room)
-    inside = slot(from: [ear_a + 0.5, -7.5], to: [ear_a + 0.5, 7.65], width: 1)
-    tip = rect(clip_t + clip_room / 2 + 0.5, 1.5, center: [ear_a + 0.5 - (clip_t + clip_room / 2 + 0.5) / 2, 7.4])
+    behind = slot(from: [slot_x, -7.25 mm], to: [slot_x, 7.4 mm], width: clip_room)
+    inside = slot(from: [ear_a + 0.5 mm, -7.5 mm], to: [ear_a + 0.5 mm, 7.65 mm], width: 1 mm)
+    tip = rect(clip_t + clip_room / 2 + 0.5 mm, 1.5 mm, center: [ear_a + 0.5 mm - (clip_t + clip_room / 2 + 0.5 mm) / 2, 7.4 mm])
     front = behind + inside + tip
     rear = move(turn(front, 180 deg), by: [2 * mid, 0])
     outline = move(front + rear, by: [-reach, 0])
@@ -62,7 +62,7 @@ part "Upper arm" {
   clip_slots = cut(clip_plan)
   // The cable leaves the case at its end, so the hole is longer there. The corners still hold the case in place.
   sketch cable_plan on yz(x1) {
-    front = rect(4.6, cable_w, center: [ear_a + 0.8 + 2.3, 0])
+    front = rect(4.6 mm, cable_w, center: [ear_a + 0.8 mm + 2.3 mm, 0])
     rear = move(turn(front, 180 deg), by: [2 * mid, 0])
     outline = move(front + rear, by: [-reach, 0])
   }
@@ -75,11 +75,11 @@ part "Upper arm" {
   // why: a hook stops 0.6 mm short of the pocket wall beside it, so the two cannot print together.
   // The hooks click over opposite corners of the two ears. Their undersides slope, so they wedge down and take up the play.
   let nose = ear_a + fit + clip_over
-  let hook_top = thick - ear_floor + 1.6
-  sketch hook_side on clip_frame { outline = polygon([[ears_x - (servo.ear_t - 0.6), ear_a - clip_t], [ears_x - (servo.ear_t - 0.6), ear_a], [ears_x - (servo.ear_t - 0.07 - squeeze), ear_a], [ears_x - (servo.ear_t + 0.36 * clip_over - squeeze), nose], [ears_x - (servo.ear_t + 0.36 * clip_over + 0.25), nose], [ears_x - (hook_top), ear_a - 0.1], [ears_x - (hook_top), ear_a - clip_t]]) }
-  front_hook = extrude(hook_side, 3.1, from: 2.6)
-  sketch rear_side on rear_clip_frame { outline = polygon([[ears_x - (servo.ear_t - 0.6), ear_a - clip_t], [ears_x - (servo.ear_t - 0.6), ear_a], [ears_x - (servo.ear_t - 0.07 - squeeze), ear_a], [ears_x - (servo.ear_t + 0.36 * clip_over - squeeze), nose], [ears_x - (servo.ear_t + 0.36 * clip_over + 0.25), nose], [ears_x - (hook_top), ear_a - 0.1], [ears_x - (hook_top), ear_a - clip_t]]) }
-  rear_hook = extrude(rear_side, 3.1, from: 2.6)
+  let hook_top = thick - ear_floor + 1.6 mm
+  sketch hook_side on clip_frame { outline = polygon([[ears_x - (servo.ear_t - 0.6 mm), ear_a - clip_t], [ears_x - (servo.ear_t - 0.6 mm), ear_a], [ears_x - (servo.ear_t - 0.07 mm - squeeze), ear_a], [ears_x - (servo.ear_t + 0.36 * clip_over - squeeze), nose], [ears_x - (servo.ear_t + 0.36 * clip_over + 0.25 mm), nose], [ears_x - (hook_top), ear_a - 0.1 mm], [ears_x - (hook_top), ear_a - clip_t]]) }
+  front_hook = extrude(hook_side, 3.1 mm, from: 2.6 mm)
+  sketch rear_side on rear_clip_frame { outline = polygon([[ears_x - (servo.ear_t - 0.6 mm), ear_a - clip_t], [ears_x - (servo.ear_t - 0.6 mm), ear_a], [ears_x - (servo.ear_t - 0.07 mm - squeeze), ear_a], [ears_x - (servo.ear_t + 0.36 * clip_over - squeeze), nose], [ears_x - (servo.ear_t + 0.36 * clip_over + 0.25 mm), nose], [ears_x - (hook_top), ear_a - 0.1 mm], [ears_x - (hook_top), ear_a - clip_t]]) }
+  rear_hook = extrude(rear_side, 3.1 mm, from: 2.6 mm)
 
   // The horn drops in from the outer side. Its screw then holds the arm on.
   sketch horn_plan on yz(x1) {
@@ -87,16 +87,16 @@ part "Upper arm" {
     outline = a + mirror(a, across: x)
   }
   horn_pocket = cut(horn_plan, depth: x1 - blade_x)
-  sketch hub_plan on yz(x1) { outline = circle(d: 7.5) }
+  sketch hub_plan on yz(x1) { outline = circle(d: 7.5 mm) }
   hub_hole = cut(hub_plan)
-  sketch bump_plan on yz(blade_x + horn.thick + 0.15) {
-    one = rect(1.6, 3, center: [horn.wide / 2 - 0.75 + 0.8, 9])
+  sketch bump_plan on yz(blade_x + horn.thick + 0.15 mm) {
+    one = rect(1.6 mm, 3 mm, center: [horn.wide / 2 - 0.75 mm + 0.8 mm, 9 mm])
     pair = one + mirror(one, across: y)
     outline = pair + mirror(pair, across: x)
   }
-  bumps = extrude(bump_plan, 0.8)
+  bumps = extrude(bump_plan, 0.8 mm)
   // A slot for the tie that holds the elbow and jaw cables.
-  sketch tie_plan on yz(x1) { outline = move(slot(from: [2, 8.7], to: [10, 8.7], width: 2.4), by: [-reach, 0]) }
+  sketch tie_plan on yz(x1) { outline = move(slot(from: [2 mm, 8.7 mm], to: [10 mm, 8.7 mm], width: 2.4 mm), by: [-reach, 0]) }
   tie_slot = cut(tie_plan)
 
   frame lift_axis = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])

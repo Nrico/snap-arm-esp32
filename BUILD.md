@@ -2,7 +2,7 @@
 
 18 steps, from bare printed parts to a four-servo desk arm with its own little screen. The parts and servos snap together. The only screws are the four small ones that come with the servos. You solder five wires.
 
-**This arm hasn't been built and tested yet.** The steps come from the 3D model and simulation, so a fit may need adjusting. Have someone qualified check the design and wiring before you use it.
+**This arm hasn't been built and tested yet.** The steps come from the 3D model and simulation, so a fit may need adjusting. The two-piece lid is newer than the rest and hasn’t been printed yet. Have someone qualified check the design and wiring before you use it.
 
 - [What you need](#what-you-need)
 - [Measure, then print](#measure-then-print)
@@ -17,7 +17,7 @@
 
 ## What you need
 
-<img src="images/printed-parts.png" width="640" alt="The six printed parts: base, deck, turret, upper arm, forearm and upper jaw">
+<img src="images/printed-parts.png" width="640" alt="The printed parts: base, two-piece lid, turret, upper arm, forearm and upper jaw">
 
 | Qty | Part | What to look for |
 |---|---|---|
@@ -29,7 +29,7 @@
 | 3 | Servo extension lead, 15 cm | For the arm's cables, where they're too short |
 | 2 | Small cable tie | About 2.5 mm wide |
 | 1 | Foam tape, double-sided | About 3 mm thick |
-| 133 g | PLA or PETG | An estimate for all six parts |
+| 133 g | PLA or PETG | An estimate for all seven parts |
 | 1 | USB-C data cable | To load the program |
 
 **Tools:** a small slim Phillips screwdriver, a small flat screwdriver, a soldering iron and solder, calipers, side cutters and a multimeter.
@@ -55,14 +55,15 @@ Copies of the SG90 differ by a few tenths of a millimeter. Measure yours first. 
 | Horn hub | 7.0 mm across, 3.9 mm tall |
 | ESP32 board | 24.8 × 20.5 mm |
 
-**Print the jaw first.** Print `jaw.stl` alone and press a horn into it. It should click in and sit flat. If it fits, print the other five. Nothing needs supports.
+**Print the jaw first.** Print `jaw.stl` alone and press a horn into it. It should click in and sit flat. If it fits, print the other six: `all-but-jaw.3mf` has them on one plate. Nothing needs supports.
 
-<img src="images/print-plate.png" width="520" alt="How the six parts sit on a 256 mm plate">
+<img src="images/print-plate.png" width="520" alt="How the seven parts sit on a 256 mm plate">
 
 | File | Size | Walls | Infill |
 |---|---|---|---|
 | base.stl | 104 × 104 × 32 mm | 3 | 20% |
-| deck.stl | 104 × 104 × 24 mm | 3 | 25% |
+| deck_left.stl | 104 × 52 × 24 mm | 3 | 25% |
+| deck_right.stl | 104 × 52 × 24 mm | 3 | 25% |
 | turret.stl | 54 × 54 × 36 mm | 3 | 30% |
 | upper.stl | 71 × 40 × 8 mm | 4 | 30% |
 | forearm.stl | 84 × 75 × 18 mm | 4 | 30% |
@@ -130,27 +131,41 @@ Do this on the table, next to the base.
 
 ## Add the turret and servo board
 
-The deck traps the turret, so nothing can lift the arm off.
+The lid closes around the turret in two halves, so nothing has to be threaded through a hole.
 
-### 6. Push the turret up through the deck
+### 6. Set the turret on its ring
 
-<img src="images/step-06.png" width="560" alt="The turret below the deck, about to go up through the round opening">
+<img src="images/step-06.png" width="560" alt="The turret above the base, about to sit on the ring around the first servo">
 
-1. Hold the deck with its four tongues pointing down.
-2. Push the turret up through the round opening from underneath.
-3. Check that it turns freely. Its wide flange stays under the deck.
+1. Lower the turret onto the ring around the first servo, **wide flange down**.
+2. Check that it turns freely.
 
-### 7. Thread the cables and click on the deck
+It's only resting there for now. The horn holds it next, and the lid traps its flange.
 
-<img src="images/step-07.png" width="560" alt="The deck above the base, seen from behind, with five wires and the turning servo’s cable coming up through its slot">
+### 7. Join the turret to the first servo
 
-1. Bring the turning servo's plug and the five wires up through the slot at the back of the deck, one plug at a time.
-2. Set the window over the screen. Fold the slack down inside so nothing gets pinched.
-3. Press each side of the deck until its tongue clicks.
+<img src="images/step-07.png" width="560" alt="A horn being lowered between the turret’s cheeks">
 
-### 8. Stick the servo board to the back wall
+1. Keep the USB notch on your left. Turn the turret so the cheeks’ **sloped side faces right**, as shown.
+2. Drop a horn between the cheeks with its **hub facing down**.
+3. Press it onto the shaft and into its pocket, on the nearest tooth, until the bumps click over its arms.
+4. Fit the small screw from the servo’s bag. Snug is enough, because the gears are plastic.
 
-<img src="images/step-08.png" width="560" alt="The servo board behind the base, about to be pressed onto the back wall">
+Do the screw now. The next servo covers it.
+
+### 8. Close the lid around the wires
+
+<img src="images/step-08.png" width="560" alt="The left half of the lid above the base, seen from behind, with the right half already on and the wires coming out at the back">
+
+1. Lower the **right half** of the lid, the one without the window, beside the turret. Press over its three tongues until each one clicks.
+2. Bring the five wires and the turning servo's cable up together at the back, and lay them in the notch in the right half.
+3. Fold the slack down inside, clear of the ring.
+4. Lower the **left half**, with its window over the screen. Check that no wire is under its edge.
+5. Press over its three tongues until each one clicks.
+
+### 9. Stick the servo board to the back wall
+
+<img src="images/step-09.png" width="560" alt="The servo board behind the base, about to be pressed onto the back wall">
 
 1. Put foam tape about 3 mm thick on the back of the servo board. It has to be thicker than the solder points that stick out there.
 2. Press the board onto the middle of the back wall, with the **green terminal at the top** and the servo pins facing out.
@@ -158,16 +173,7 @@ The deck traps the turret, so nothing can lift the arm off.
 
 The wall is plastic, so nothing shorts there. Keep metal away from the bare pins.
 
-### 9. Join the turret to the first servo
-
-<img src="images/step-09.png" width="560" alt="A horn being lowered between the turret’s cheeks">
-
-1. Keep the USB notch on your left and the cable slot at the back. Turn the turret so the cheeks’ **sloped side faces right**, as shown.
-2. Drop a horn between the cheeks with its **hub facing down**.
-3. Press it onto the shaft and into its pocket, on the nearest tooth, until the bumps click over its arms.
-4. Fit the small screw from the servo’s bag. Snug is enough, because the gears are plastic.
-
-Do the screw now. The next servo covers it.
+**To get back in later,** unplug the supply and take the servo board off the wall first, because it covers the back tongues. Push the left half's three tongues in through the slots in the wall with a small screwdriver, and lift. The right half comes off the same way, with the arm swung to the left.
 
 ### 10. Snap in the shoulder servo
 
@@ -319,7 +325,7 @@ The screen shows where each servo was told to go. SG90s can't report where they 
 | The board restarts when it moves | The supply is too weak. Use one rated 5 V, 3 A. |
 | A servo buzzes at the end of its travel | Unplug it. Check that nothing is catching, then lower that joint's limit in the program. |
 | The jaw buzzes on an object | Open it a little. It's squeezing harder than it needs to. |
-| The arm hits the desk or base | The horns are probably on at the wrong angle. Unplug it and check steps 9, 15 and 16. |
+| The arm hits the desk or base | The horns are probably on at the wrong angle. Unplug it and check steps 7, 15 and 16. |
 
 ## Load the program
 
@@ -359,7 +365,7 @@ You need four 3-pin male headers, a scrap of perfboard about 25 × 15 mm, a 1000
 
 <img src="images/strip-wiring.png" width="560" alt="The board on the left, the strip in the middle and four servos on the right">
 
-4. Tape the strip to the floor of the base, on the right, with its pins up. Bring three extension leads up through the slot in the deck for the lift, elbow and jaw.
+4. Tape the strip to the floor of the base, on the right, with its pins up. Plug in three extension leads for the lift, elbow and jaw, and lay them in the notch in the lid when you close it in step 8.
 5. With the servos unplugged from the strip, load this version of the program:
 
 ```bash

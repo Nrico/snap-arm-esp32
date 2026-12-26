@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Servo board, TS0185" {
   // SunFounder TS0185: a PCA9685 servo driver. Origin at the middle of the underside.
   // rough: sizes are scaled from the maker's photo, taking the board as 62.5 long.
@@ -8,22 +8,22 @@ part "Servo board, TS0185" {
   bought
   designation "SunFounder TS0185, PCA9685 16-channel servo driver"
 
-  param length: length = 62.5 in 58..70 "Board length"
-  param width: length = 25.4 in 22..34 "Board width"
+  param length: length = 62.5 mm in 58..70 mm "Board length"
+  param width: length = 25.4 mm in 22..34 mm "Board width"
 
-  sketch plan on xy { outline = rect(length, width, corner: 2.5) }
-  pcb = extrude(plan, 1.6)
+  sketch plan on xy { outline = rect(length, width, corner: 2.5 mm) }
+  pcb = extrude(plan, 1.6 mm)
   // Servo plugs: four groups of four, three pins each. Channels 0 to 3 are the group on the left.
-  sketch rows_plan on pcb.top { groups = rect(10.2, 7.6, center: [-20.4, -8]) + rect(10.2, 7.6, center: [-7.4, -8]) + rect(10.2, 7.6, center: [7.9, -8]) + rect(10.2, 7.6, center: [21, -8]) }
-  rows = extrude(rows_plan, 8.5)
+  sketch rows_plan on pcb.top { groups = rect(10.2 mm, 7.6 mm, center: [-20.4 mm, -8 mm]) + rect(10.2 mm, 7.6 mm, center: [-7.4 mm, -8 mm]) + rect(10.2 mm, 7.6 mm, center: [7.9 mm, -8 mm]) + rect(10.2 mm, 7.6 mm, center: [21 mm, -8 mm]) }
+  rows = extrude(rows_plan, 8.5 mm)
   // Six control pins at each end.
-  sketch ends_plan on pcb.top { ends = rect(2.5, 15.2, center: [-29.6, 0.8]) + rect(2.5, 15.2, center: [29.6, 0.8]) }
-  ends = extrude(ends_plan, 8.5)
+  sketch ends_plan on pcb.top { ends = rect(2.5 mm, 15.2 mm, center: [-29.6 mm, 0.8 mm]) + rect(2.5 mm, 15.2 mm, center: [29.6 mm, 0.8 mm]) }
+  ends = extrude(ends_plan, 8.5 mm)
   // The screw terminal for the servos' own supply.
-  sketch terminal_plan on pcb.top { block = rect(7.6, 7.6, center: [0.2, 9.4]) }
-  terminal = extrude(terminal_plan, 8.5)
-  sketch can_plan on pcb.top { can = circle(d: 8, center: [-19.3, 9]) }
-  can = extrude(can_plan, 12)
+  sketch terminal_plan on pcb.top { block = rect(7.6 mm, 7.6 mm, center: [0.2 mm, 9.4 mm]) }
+  terminal = extrude(terminal_plan, 8.5 mm)
+  sketch can_plan on pcb.top { can = circle(d: 8 mm, center: [-19.3 mm, 9 mm]) }
+  can = extrude(can_plan, 12 mm)
   color rows "#24272b"
   color ends "#24272b"
   color terminal "#3fa65a"

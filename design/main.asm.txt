@@ -1,7 +1,8 @@
-partdown 2
+partdown 3
 assembly "Snap-together robot arm" {
   use base = part("base.part")
-  use deck = part("deck.part")
+  use deck_left = part("deck.part", half: 0)
+  use deck_right = part("deck.part", half: 1)
   use turret = part("turret.part")
   use upper = part("upper.part")
   use forearm = part("forearm.part")
@@ -21,7 +22,8 @@ assembly "Snap-together robot arm" {
   joint pan_servo_in = fixed(base.pan_seat, pan_servo.base, same_way: true)
   joint board_in = fixed(base.board_seat, board.seat, same_way: true)
   joint servo_board_on = fixed(base.servo_board_seat, servo_board.seat, same_way: true)
-  joint deck_on = fixed(base.origin_seat, deck.origin_seat, same_way: true)
+  joint deck_left_on = fixed(base.origin_seat, deck_left.origin_seat, same_way: true)
+  joint deck_right_on = fixed(base.origin_seat, deck_right.origin_seat, same_way: true)
 
   // The four motions: turn, lift, elbow and grip. Lift 0 is a level upper arm.
   // Elbow 0 is a straight arm, and below 0 it bends down.

@@ -2,7 +2,7 @@
 
 <img src="images/fetch.gif" width="720" alt="A small desk arm picks a cork up from one side, swings round and sets it down in a saucer">
 
-A small desk arm that opens its jaws up and down. Six printed parts and four hobby servos snap together, and an ESP32 board with a thumbnail-size screen runs it. You drive it from your phone. The arm makes its own Wi-Fi network, so there's no app to install.
+A small desk arm that opens its jaws up and down. Seven printed parts and four hobby servos snap together, and an ESP32 board with a thumbnail-size screen runs it. You drive it from your phone. The arm makes its own Wi-Fi network, so there's no app to install.
 
 **It hasn't been tested with real servos yet.** The parts fit and the arm fetches its cork in simulation, and the program compiles and passes its own tests. Have someone qualified check the design and wiring before you use it.
 
@@ -11,6 +11,7 @@ A small desk arm that opens its jaws up and down. Six printed parts and four hob
 - Turns 170°, lifts, bends at the elbow and opens its jaws
 - Saves up to 20 poses and plays them back
 - Is meant to stop before it hits the desk or its own base
+- Has a lid in two halves, so it closes around the cables
 - Should lift about 20 g at full stretch: corks, pens and paper, not tools
 
 ## What you need
@@ -35,9 +36,11 @@ PLA or PETG, no supports. Print the jaw first and try a servo horn in it.
 
 | File | What's in it |
 |---|---|
-| [snap-arm-esp32.3mf](print/snap-arm-esp32.3mf) | All six parts |
 | [jaw.stl](print/jaw.stl) | The upper jaw. Print this one first |
-| [base](print/base.stl), [deck](print/deck.stl), [turret](print/turret.stl), [upper](print/upper.stl), [forearm](print/forearm.stl) | The other five, one file each |
+| [all-but-jaw.3mf](print/all-but-jaw.3mf) | The other six parts on one plate |
+| [base](print/base.stl), [left half of the lid](print/deck_left.stl), [right half](print/deck_right.stl), [turret](print/turret.stl), [upper](print/upper.stl), [forearm](print/forearm.stl) | The other six, one file each |
+
+**Have the older one-piece lid?** Print just the two lid halves. They fit the same base. The old lid can't come off over the turret, so take the arm and turret off first.
 
 ## The program
 
