@@ -1,0 +1,28 @@
+partdown 2
+part "Two-arm servo horn" {
+  // The straight two-arm horn from the servo's bag. Its arms run along Y here.
+  // rough: arm sizes vary between makers, so measure yours.
+  material "PA12"
+  mass 0.5 g
+  color "#f4f1e8"
+  bought
+  designation ""
+
+  param reach: length = 32 in 24..40 "Tip to tip"
+  param wide: length = 5.8 in 4..7.5 "Arm width at the hub"
+  param tip: length = 4 in 3..6 "Arm width at the tip"
+  param thick: length = 1.6 in 1..2.5 "Arm thickness"
+  param tall: length = 3.9 in 3..5.5 "Hub height"
+
+  // The hub that presses on the servo's shaft.
+  sketch hub_plan on xy { outline = circle(d: 7) - circle(d: 4.6) }
+  hub = extrude(hub_plan, tall)
+  // The arms, flush with the hub's outer end.
+  sketch arm_plan on xy(tall - thick) {
+    up = slot(from: [0, 0], to: [0, reach / 2 - tip / 2], width: wide, end_width: tip)
+    down = slot(from: [0, 0], to: [0, tip / 2 - reach / 2], width: wide, end_width: tip)
+    outline = up + down - circle(d: 2.4)
+  }
+  arms = extrude(arm_plan, thick)
+  frame bore_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

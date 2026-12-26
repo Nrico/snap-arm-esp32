@@ -1,0 +1,56 @@
+partdown 2
+part "Upper jaw" {
+  use servo = part("servo.part")
+  use horn = part("horn.part")
+  use arm = part("forearm.part")
+  material "PLA"
+  color "#ff7a5c"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+
+  // Origin on the jaw servo's axis. The finger points toward -Y, and opens toward +Z.
+  param horn_fit: length = 0.15 in 0..0.4 "Gap around the horn, each side"
+  param finger_in: length = 12 in 10..20 "Inner side of the finger"
+  let hub_x = arm.x0 + arm.ear_floor - servo.ear_z + servo.horn_z
+  let outer = arm.jaw_top
+  let blade_x = hub_x + horn.tall - horn.thick
+  let tip = -arm.jaw_l
+
+  // The side view: tail, hub and beak.
+  sketch plate_plan on yz(hub_x) {
+    hub = circle(r: 9.5)
+    tail = slot(from: [0, 0], to: [13.5, 0], width: 15, end_width: 10)
+    root = polygon([[0, -3.9], [-32, -3.9], [-32, 4], [-20, 8.2], [-4, 9.4]])
+    outline = hub + tail + root
+  }
+  plate = extrude(plate_plan, outer - hub_x)
+  // The finger is as wide as the lower jaw. It starts clear of the servo.
+  sketch finger_plan on yz(finger_in) {
+    outline = path([-20, -4], line([tip, -4]), arc([tip + 0.6, -1.4], radius: 1.6, way: cw), arc([-20, 8.5], radius: 60, way: cw))
+  }
+  finger = extrude(finger_plan, outer - finger_in)
+  // The same notch and grooves as the lower jaw.
+  sketch grip_plan on yz(outer) {
+    notch = circle(r: 5, center: [-38, -5.2])
+    outline = notch + repeat(circle(d: 1.6), at: row(from: [-59, -4.2], to: [-47, -4.2], count: 5))
+  }
+  grips = cut(grip_plan)
+
+  // The horn drops in from the outside, and its screw holds the jaw on.
+  sketch horn_plan on yz(outer) {
+    a = slot(from: [0, 0], to: [horn.reach / 2 - horn.tip / 2, 0], width: horn.wide + 2 * horn_fit, end_width: horn.tip + 2 * horn_fit)
+    outline = a + mirror(a, across: y)
+  }
+  horn_pocket = cut(horn_plan, depth: outer - blade_x)
+  sketch hub_plan on yz(outer) { outline = circle(d: 7.5) }
+  hub_hole = cut(hub_plan)
+  sketch bump_plan on yz(blade_x + horn.thick + 0.15) {
+    one = rect(3, 1.6, center: [9, horn.wide / 2 - 0.75 + 0.8])
+    outline = repeat(one, at: [[0, 0], [-18, 0]]) + mirror(repeat(one, at: [[0, 0], [-18, 0]]), across: x)
+  }
+  bumps = extrude(bump_plan, outer - blade_x - horn.thick - 0.15)
+
+  frame axis_seat = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame horn_seat = place(origin: [hub_x, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.right, at: [0, 0])
+}

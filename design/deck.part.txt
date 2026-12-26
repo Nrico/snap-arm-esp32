@@ -1,0 +1,39 @@
+partdown 2
+part "Deck" {
+  use base = part("base.part")
+  material "PLA"
+  color "#5f636b"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "PETG"
+
+  // Drawn where it sits on the base.
+  param thick: length = 2.5 in 2..4 "Deck thickness"
+  param opening: length = 46 in 40..48 "Opening for the turret"
+  let z0 = base.top_z
+  let inner = base.size / 2 - base.wall
+
+  sketch plan on xy(z0) {
+    // The turret's neck turns in the round opening, which also traps its flange.
+    // The rear slot lets the two upper servo cables through, plugs and all.
+    outline = rect(base.size, base.size, corner: 17) - circle(d: opening) - slot(from: [-6, 36], to: [6, 36], width: 7)
+  }
+  deck = extrude(plan, thick)
+  edge = chamfer(edges(deck.top, deck.side(outline)), 1)
+  // A window over the board, for the screen and its two buttons.
+  sketch window_plan on deck.top { window = rect(21.5, 17.5, center: [base.board_x, base.board_y], corner: 3) }
+  window = cut(window_plan)
+  window_edge = chamfer(edges(window, deck.top), 1.2)
+  // Four springy tongues click into the windows in the base's wall.
+  let face = inner - 0.15
+  let c = base.clip_z
+  let tongue = formula(s, is: polygon([[s * face, z0 + 0.5], [s * (face - 1.6), z0 + 0.5], [s * (face - 1.6), c + 0.4], [s * (face - 0.6), c + 0.4], [s * (face + 0.9), c + 2.9], [s * (face + 0.9), c + 3.3], [s * face, c + 3.9]]))
+  sketch left_side on xz(-21) { left = tongue(-1) }
+  left_tongue = extrude(left_side, 12)
+  sketch right_side on xz(-6) { right = tongue(1) }
+  right_tongue = extrude(right_side, 12)
+  sketch end_sides on yz(-6) { ends = tongue(-1) + tongue(1) }
+  end_tongues = extrude(end_sides, 12)
+
+  frame origin_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(deck.top, at: [0, 0])
+}

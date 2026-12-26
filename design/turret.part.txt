@@ -1,0 +1,86 @@
+partdown 2
+part "Turret" {
+  use servo = part("servo.part")
+  use horn = part("horn.part")
+  use base = part("base.part")
+  use deck = part("deck.part")
+  material "PLA"
+  color "#ff7a5c"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+
+  // Drawn where it sits on the base, with the turning axis on Z.
+  param fit: length = 0.15 in 0..0.5 "Gap around the servo, each side"
+  param horn_fit: length = 0.15 in 0..0.4 "Gap around the horn, each side"
+  param lift_z: length = 56.9 in 56..65 "Height of the shoulder axis"
+  param servo_x: length = -17.5 in -18.5..-16 "Back of the shoulder servo"
+  param cheek: length = 2.2 in 1.8..3 "Thickness of the cheeks"
+  param click: length = 0.7 in 0.4..1 "How far the catches reach over the servo"
+  let blade_z = base.floor_t + servo.horn_z + horn.tall - horn.thick
+  let flange_z = base.ring_top + 0.1
+  let neck_top = base.top_z + deck.thick + 0.5
+  let in_y = servo.case_w / 2 + fit
+  let body_bottom = lift_z - (servo.case_l - servo.shaft_in)
+  let body_top = lift_z + servo.shaft_in
+  let left_x = servo_x - fit
+  let right_x = servo_x + servo.case_h + fit
+
+  // The flange that the deck traps, so nothing can lift the arm off.
+  sketch flange_plan on xy(flange_z) { outline = circle(r: 27) }
+  flange = extrude(flange_plan, base.top_z - 0.3 - flange_z)
+  sketch neck_plan on xy(flange_z) { outline = circle(d: deck.opening - 0.8) }
+  neck = extrude(neck_plan, neck_top - flange_z)
+
+  // Two cheeks hold the shoulder servo between them.
+  sketch cheek_side on xz {
+    outline = polygon([[left_x - 2, neck_top - 0.5], [right_x + 1.6, neck_top - 0.5], [right_x + 1.6, body_bottom + 6], [right_x - 6.5, body_top + 2], [left_x - 2, body_top + 2]], corner: [0, 0, 3, 5, 5])
+  }
+  cheeks = extrude(cheek_side, 2 * (in_y + cheek), both: true)
+  sketch gap_plan on xy(body_top + 5) { outline = rect(80, 2 * in_y) }
+  gap = cut(gap_plan, depth: body_top + 5 - neck_top)
+  // Ledges under the servo. The slot between them is where its lower ear goes.
+  sketch ledge_side on xz {
+    back = rect(servo.ear_z - 0.5, body_bottom - neck_top + 0.5, center: [servo_x + servo.ear_z / 2 - 0.4, (body_bottom + neck_top - 0.5) / 2])
+  }
+  ledges = extrude(ledge_side, 2 * in_y + 0.4, both: true)
+  // Low walls behind and in front of the servo stop it sliding along its shaft.
+  sketch stop_plan on xy(neck_top - 0.5) {
+    back = rect(2, 2 * in_y + 0.4, center: [left_x - 1, 0])
+    front = rect(1.6, 2 * in_y + 0.4, center: [right_x + 0.8, 0])
+    outline = back + front
+  }
+  stops = extrude(stop_plan, body_bottom + 6 - neck_top + 0.5)
+  // Open the middle, so the horn and its screw can be reached from above.
+  sketch reach_plan on xy(body_bottom) { outline = rect(servo.case_h - 1, 9.4, center: [(left_x + right_x) / 2, 0]) }
+  reach = cut(reach_plan, depth: body_bottom - neck_top)
+  sketch front_gap on xy(body_bottom + 10) { outline = rect(6, 9.4, center: [right_x, 0]) }
+  front_opening = cut(front_gap, depth: body_bottom + 10 - neck_top)
+
+  // Small ridges on the cheeks click over the top of the servo.
+  sketch ridge_side on yz(servo_x + 1) {
+    right = polygon([[in_y + 0.5, body_top + 0.1], [in_y, body_top + 0.1], [in_y - click - fit, body_top + 0.6], [in_y - click - fit, body_top + 0.8], [in_y, body_top + 1.8], [in_y + 0.5, body_top + 1.8]])
+    outline = right + mirror(right, across: y)
+  }
+  ridges = extrude(ridge_side, 13)
+
+  // The horn drops in from above and carries the whole turret.
+  sketch horn_plan on xy(neck_top) {
+    a = slot(from: [0, 0], to: [horn.reach / 2 - horn.tip / 2, 0], width: horn.wide + 2 * horn_fit, end_width: horn.tip + 2 * horn_fit)
+    outline = a + mirror(a, across: y)
+  }
+  horn_pocket = cut(horn_plan, depth: neck_top - blade_z)
+  sketch hub_plan on xy(neck_top) { outline = circle(d: 7.5) }
+  hub_hole = cut(hub_plan)
+  // Four bumps click over the horn's arms.
+  sketch bump_plan on xy(blade_z + horn.thick + 0.15) {
+    one = rect(3, 1.6, center: [9, horn.wide / 2 - 0.75 + 0.8])
+    outline = repeat(one, at: [[0, 0], [-18, 0]]) + mirror(repeat(one, at: [[0, 0], [-18, 0]]), across: x)
+  }
+  bumps = extrude(bump_plan, 0.8)
+
+  frame pan_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_seat = place(origin: [0, 0, blade_z + horn.thick - horn.tall], z: [0, 0, 1], x: [0, 1, 0])
+  frame lift_seat = place(origin: [servo_x, 0, lift_z], z: [1, 0, 0], x: [0, 0, -1])
+  frame lift_axis = place(origin: [0, 0, lift_z], z: [-1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}

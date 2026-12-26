@@ -1,0 +1,32 @@
+partdown 2
+part "ESP32-C3 0.42 OLED board" {
+  // Origin at the middle of the underside. The USB-C socket is at -X.
+  // rough: clones run from 23.5 x 18 to 25 x 20.5, and small parts are left out.
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 3 g
+  color "#3d6b9c"
+  bought
+  designation "ESP32-C3 board with 0.42 inch OLED (01Space or clone)"
+
+  param length: length = 24.8 in 22..27 "Board length"
+  param width: length = 20.5 in 17..22 "Board width"
+
+  sketch plan on xy { outline = rect(length, width, corner: 1) }
+  pcb = extrude(plan, 1.6)
+  // The two rows of pads for wires or header pins.
+  pads = hole(pcb.top, at: grid(center: [0.5, 0], count: [8, 2], step: [2.54, width - 2.6]), d: 1)
+  // The USB-C socket, 0.8 proud of the edge.
+  sketch usb_plan on yz(-length / 2 - 0.8) { shell = rect(8.9, 3.2, center: [0, 3.2], corner: 1.5) }
+  usb = extrude(usb_plan, 7.3)
+  sketch mouth_plan on usb.left { mouth = rect(8.1, 2.4, center: [0, 3.2], corner: 1.15) }
+  mouth = cut(mouth_plan, depth: 5)
+  // The screen.
+  sketch glass_plan on pcb.top { glass = rect(12, 11, center: [2.5, 0], corner: 0.4) }
+  glass = extrude(glass_plan, 1.4)
+  sketch buttons_plan on pcb.top { keys = rect(2.6, 3.4, center: [10.4, 4.5], corner: 0.4) + rect(2.6, 3.4, center: [10.4, -4.5], corner: 0.4) }
+  buttons = extrude(buttons_plan, 1.6)
+  color usb "#c9ccd1"
+  color glass "#8fd8ff"
+  color buttons "#e8e6df"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

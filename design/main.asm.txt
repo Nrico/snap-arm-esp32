@@ -1,0 +1,44 @@
+partdown 2
+assembly "Snap-together robot arm" {
+  use base = part("base.part")
+  use deck = part("deck.part")
+  use turret = part("turret.part")
+  use upper = part("upper.part")
+  use forearm = part("forearm.part")
+  use jaw = part("jaw.part")
+  use board = part("board.part")
+  use servo_board = part("servo_board.part")
+  use pan_servo = part("servo.part")
+  use lift_servo = part("servo.part")
+  use elbow_servo = part("servo.part")
+  use grip_servo = part("servo.part")
+  use pan_horn = part("horn.part")
+  use lift_horn = part("horn.part")
+  use elbow_horn = part("horn.part")
+  use grip_horn = part("horn.part")
+
+  joint on_desk = fixed(world, base.origin_seat, same_way: true)
+  joint pan_servo_in = fixed(base.pan_seat, pan_servo.base, same_way: true)
+  joint board_in = fixed(base.board_seat, board.seat, same_way: true)
+  joint servo_board_on = fixed(base.servo_board_seat, servo_board.seat, same_way: true)
+  joint deck_on = fixed(base.origin_seat, deck.origin_seat, same_way: true)
+
+  // The four motions: turn, lift, elbow and grip. Lift 0 is a level upper arm.
+  // Elbow 0 is a straight arm, and below 0 it bends down.
+  joint turn = revolute(base.pan_axis, turret.pan_axis, same_way: true, limit: -90..90 deg, at: 0 deg)
+  joint lift = revolute(turret.lift_axis, upper.lift_axis, same_way: true, limit: 0..85 deg, at: 45 deg)
+  joint elbow = revolute(upper.elbow_axis, forearm.elbow_axis, same_way: true, limit: -125..0 deg, at: -60 deg)
+  joint grip = revolute(forearm.grip_axis, jaw.axis_seat, same_way: true, limit: 0..50 deg, at: 28 deg)
+
+  joint pan_horn_in = fixed(turret.horn_seat, pan_horn.bore_end, same_way: true)
+  joint lift_servo_in = fixed(turret.lift_seat, lift_servo.base, same_way: true)
+  joint lift_horn_in = fixed(upper.horn_seat, lift_horn.bore_end, same_way: true)
+  joint elbow_servo_in = fixed(upper.elbow_seat, elbow_servo.base, same_way: true)
+  joint elbow_horn_in = fixed(forearm.horn_seat, elbow_horn.bore_end, same_way: true)
+  joint grip_servo_in = fixed(forearm.grip_seat, grip_servo.base, same_way: true)
+  joint grip_horn_in = fixed(jaw.horn_seat, grip_horn.bore_end, same_way: true)
+
+  pose carry = [turn: 0 deg, lift: 70 deg, elbow: -60 deg, grip: 5 deg]
+  pose pick_far = [turn: 0 deg, lift: 6 deg, elbow: -15 deg, grip: 40 deg]
+  pose pick_near = [turn: 0 deg, lift: 37 deg, elbow: -74 deg, grip: 40 deg]
+}
